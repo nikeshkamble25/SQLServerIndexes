@@ -1,0 +1,21 @@
+USE master;
+GO
+
+IF DB_ID('IndexDemo') IS NOT NULL
+    DROP DATABASE IndexDemo;
+GO
+
+CREATE DATABASE IndexDemo;
+GO
+
+USE IndexDemo;
+GO
+
+CREATE TABLE Orders (
+    OrderId INT IDENTITY PRIMARY KEY CLUSTERED,
+    CustomerId INT NOT NULL,
+    Status VARCHAR(20) NOT NULL,
+    OrderDate DATETIME NOT NULL,
+    Amount DECIMAL(10,2) NOT NULL
+);
+GO
